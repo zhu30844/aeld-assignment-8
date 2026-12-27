@@ -1,0 +1,5 @@
+
+config BR2_PACKAGE_AESD_ASSIGNMENTS
+	bool "aesd-assignment-ldd"
+	help
+	  External drivers, misc-modules and scull components 
