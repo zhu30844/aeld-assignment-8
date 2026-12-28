@@ -1,17 +1,34 @@
 #!/bin/bash
 #Script to build buildroot configuration
 #Author: Siddhant Jajoo
+#Modified by zhu30844
+
+
+set -e 
+cd `dirname $0`
 
 source shared.sh
 
 EXTERNAL_REL_BUILDROOT=../base_external
 BR2_DL_DIR=../dl
+DEBUG_CONFIG=base_external/configs/linux-debug.config
+KERNEL_CONFIG=board/qemu/aarch64-virt/linux.config
 git submodule init
 git submodule sync
 git submodule update
 
-set -e 
-cd `dirname $0`
+
+
+
+if [ -f "$DEBUG_CONFIG" ]; then
+    echo "Using debug kernel configuration"
+    cmp -s "$DEBUG_CONFIG" "buildroot/$KERNEL_CONFIG" ||
+        cp "$DEBUG_CONFIG" "buildroot/$KERNEL_CONFIG"
+else
+    echo "Using default kernel configuration"
+    git -C buildroot restore -- "$KERNEL_CONFIG"
+fi
+
 
 if [ ! -e buildroot/.config ]
 then

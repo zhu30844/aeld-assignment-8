@@ -2,3 +2,5 @@
 build/
 .vscode/
 *.log
+dl/
+base_external/configs/linux-debug.config
